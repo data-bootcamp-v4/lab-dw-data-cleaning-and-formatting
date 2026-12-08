@@ -45,24 +45,25 @@ def clean_number_of_open_complaints(df):
 # 5. Handle missing values
 def clean_missing_values(df):
     df = df.dropna(how = "all")
-    df["gender"] = df["gender"].fillna("Unknown")
+    df["gender"] = df["gender"].fillna("Unknown") 
     return df
 
 
-# 6. Formating data types
-def formating_data_types(df):
-    df['number_of_open_complaints'] = df['number_of_open_complaints'].astype(int)
-    df['customer_lifetime_value'] = df['customer_lifetime_value'].astype(float)
-    df["customer_lifetime_value"] = df["customer_lifetime_value"].fillna(df["customer_lifetime_value"].median())
+# 6. Formatting data types
+def format_data_types(df):
+    df['customer_lifetime_value'] = df['customer_lifetime_value'].astype(float) # I need to convert the columns to float before calculating the median to fill the missing values in this column.
+    df["customer_lifetime_value"] = df["customer_lifetime_value"].fillna(df["customer_lifetime_value"].median()) # After this all the nulls are handled.
+    numerical_columns = ["customer_lifetime_value", "income", "monthly_premium_auto", "number_of_open_complaints", "total_claim_amount"]
+    df[numerical_columns] = df[numerical_columns].astype(int)
     return df
 
 # 6. Main function
-def clean_data(df):
+def clean_data(df): # This is the main function. It returns the cleaning data from the Dataframe.
     df = clean_columns(df)
     df = clean_categorical (df)
     df = clean_customer_lifetime_value(df)
     df = clean_number_of_open_complaints(df)
     df = clean_missing_values(df)
-    df = formating_data_types(df)
+    df = format_data_types(df)
     return df
 
